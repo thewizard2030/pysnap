@@ -1,0 +1,57 @@
+# {{ project_name }}
+
+> Generated with [pysnap](https://github.com/yourusername/pysnap)
+
+## Stack
+
+- **Framework:** FastAPI
+- **Database:** {{ database | capitalize }}
+- **Package Manager:** {{ package_manager }}
+{%- if include_auth %}
+- **Auth:** JWT
+{%- endif %}
+{%- if include_docker %}
+- **Docker:** Yes
+{%- endif %}
+{%- if include_ci %}
+- **CI/CD:** GitHub Actions
+{%- endif %}
+
+## Getting Started
+
+```bash
+{%- if package_manager == "uv" %}
+uv sync
+uv run uvicorn app.main:app --reload
+{%- elif package_manager == "poetry" %}
+poetry install
+poetry run uvicorn app.main:app --reload
+{%- else %}
+pip install -e ".[dev]"
+uvicorn app.main:app --reload
+{%- endif %}
+```
+
+Visit:
+- **Docs:** http://localhost:8000/docs
+- **Health:** http://localhost:8000/api/v1/health
+{%- if include_tests %}
+
+## Tests
+
+```bash
+{%- if package_manager == "uv" %}
+uv run pytest tests/ -v
+{%- else %}
+pytest tests/ -v
+{%- endif %}
+```
+{%- endif %}
+{%- if include_docker %}
+
+## Docker
+
+```bash
+docker compose up --build
+```
+{%- endif %}
