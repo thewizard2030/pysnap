@@ -1,0 +1,50 @@
+{
+  "name": "django",
+  "display_name": "Django",
+  "description": "Classic Django project with best-practice structure, health check, and optional PostgreSQL",
+  "version": "1.0.0",
+  "files": {
+    "always": {
+      "manage.py.j2":                   "manage.py",
+      "pyproject.toml.j2":              "pyproject.toml",
+      ".gitignore.j2":                  ".gitignore",
+      ".env.example.j2":                ".env.example",
+      "README.md.j2":                   "README.md",
+      "config/__init__.py.j2":          "config/__init__.py",
+      "config/settings.py.j2":         "config/settings.py",
+      "config/urls.py.j2":             "config/urls.py",
+      "config/wsgi.py.j2":             "config/wsgi.py",
+      "config/asgi.py.j2":             "config/asgi.py",
+      "apps/__init__.py.j2":            "apps/__init__.py",
+      "apps/core/__init__.py.j2":       "apps/core/__init__.py",
+      "apps/core/apps.py.j2":           "apps/core/apps.py",
+      "apps/core/views.py.j2":          "apps/core/views.py",
+      "apps/core/urls.py.j2":           "apps/core/urls.py"
+    },
+    "when_auth": {
+      "apps/users/__init__.py.j2":       "apps/users/__init__.py",
+      "apps/users/apps.py.j2":           "apps/users/apps.py",
+      "apps/users/models.py.j2":         "apps/users/models.py",
+      "apps/users/views.py.j2":          "apps/users/views.py",
+      "apps/users/urls.py.j2":           "apps/users/urls.py",
+      "apps/users/serializers.py.j2":    "apps/users/serializers.py"
+    },
+    "when_docker": {
+      "Dockerfile.j2":           "Dockerfile",
+      "docker-compose.yml.j2":   "docker-compose.yml",
+      ".dockerignore.j2":        ".dockerignore"
+    },
+    "when_tests": {
+      "tests/__init__.py.j2":     "tests/__init__.py",
+      "tests/conftest.py.j2":     "tests/conftest.py",
+      "tests/test_health.py.j2":  "tests/test_health.py"
+    },
+    "when_ci": {
+      ".github/workflows/ci.yml.j2": ".github/workflows/ci.yml"
+    }
+  },
+  "prompts": [],
+  "hooks": {
+    "post_generate": []
+  }
+}

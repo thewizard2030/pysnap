@@ -1,0 +1,46 @@
+services:
+  app:
+    build: .
+{% if framework == "fastapi" %}
+    ports:
+      - "8000:8000"
+{% elif framework == "django" %}
+    ports:
+      - "8000:8000"
+{% elif framework == "flask" %}
+    ports:
+      - "5000:5000"
+{% endif %}
+    env_file:
+      - .env
+    depends_on:
+{% if database == "postgresql" %}
+      db:
+        condition: service_healthy
+{% endif %}
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+{% if database == "postgresql" %}
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: ${POSTGRES_DB:-{{ project_name_slug }}}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-user}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+{% endif %}

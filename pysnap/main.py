@@ -1,53 +1,65 @@
+"""
+pysnap -- scaffold Python backend projects in seconds.
+
+Entry point for the Typer CLI application.
+"""
+
+from __future__ import annotations
+
+from typing import Optional
+
 import typer
 from rich.console import Console
-from rich.panel import Panel
-from rich import print as rprint
-from pysnap.prompts import ask_project_options
-from pysnap.generator import generate_project
+
+from pysnap import __version__
 
 app = typer.Typer(
     name="pysnap",
-    help="🐍 pysnap — The create-next-app experience for Python",
+    help="The create-next-app experience for Python backend projects.",
     add_completion=False,
+    pretty_exceptions_enable=False,
 )
+
 console = Console()
 
 
-def version_callback(value: bool):
+def _version_callback(value: bool) -> None:
     if value:
-        from pysnap import __version__
-        rprint(f"[bold green]pysnap[/bold green] version [cyan]{__version__}[/cyan]")
+        console.print(f"pysnap {__version__}")
         raise typer.Exit()
 
 
 @app.callback()
 def main(
-    version: bool = typer.Option(
-        None, "--version", "-v", callback=version_callback,
-        is_eager=True, help="Show version"
+    version: Optional[bool] = typer.Option(
+        None,
+        "--version",
+        "-v",
+        help="Show pysnap version and exit.",
+        callback=_version_callback,
+        is_eager=True,
     ),
-):
-    pass
+) -> None:
+    """pysnap -- scaffold Python backend projects in seconds."""
 
 
-@app.command()
-def create(
-    project_name: str = typer.Argument(..., help="Name of the project to create"),
-    output_dir: str = typer.Option(".", "--output", "-o", help="Output directory"),
-):
-    """Create a new Python project with zero config."""
-    console.print(
-        Panel.fit(
-            "[bold green]🐍 pysnap[/bold green] — Python project scaffolder\n"
-            "[dim]The create-next-app experience for Python[/dim]",
-            border_style="green",
-        )
-    )
-    console.print()
+# ---------------------------------------------------------------------------
+# Commands
+# ---------------------------------------------------------------------------
 
-    options = ask_project_options(project_name)
-    if options is None:
-        console.print("[yellow]Cancelled.[/yellow]")
-        raise typer.Exit()
+from pysnap.commands.create import create_command  # noqa: E402
 
-    generate_project(project_name, options, output_dir, console)
+app.command(name="create", help="Scaffold a new Python project.")(create_command)
+
+
+# ---------------------------------------------------------------------------
+# Subcommand groups (registered in their own modules)
+# ---------------------------------------------------------------------------
+
+from pysnap.commands.templates_cmd import templates_app  # noqa: E402
+from pysnap.commands.add import add_command  # noqa: E402
+from pysnap.commands.update import update_command  # noqa: E402
+
+app.add_typer(templates_app, name="templates")
+app.command(name="add", help="Add boilerplate to an existing project.")(add_command)
+app.command(name="update", help="Update infrastructure files in a pysnap project.")(update_command)

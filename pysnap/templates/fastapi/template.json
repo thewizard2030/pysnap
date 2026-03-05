@@ -1,0 +1,53 @@
+{
+  "name": "fastapi",
+  "display_name": "FastAPI",
+  "description": "Async FastAPI project with Pydantic v2, SQLAlchemy 2, and uvicorn",
+  "version": "1.0.0",
+  "files": {
+    "always": {
+      "app/__init__.py.j2": "app/__init__.py",
+      "main.py.j2": "app/main.py",
+      "core/__init__.py.j2": "app/core/__init__.py",
+      "core/config.py.j2": "app/core/config.py",
+      "api/__init__.py.j2": "app/api/__init__.py",
+      "api/routes/__init__.py.j2": "app/api/routes/__init__.py",
+      "api/routes/health.py.j2": "app/api/routes/health.py",
+      "models/__init__.py.j2": "app/models/__init__.py",
+      "schemas/__init__.py.j2": "app/schemas/__init__.py",
+      "pyproject.toml.j2": "pyproject.toml",
+      ".env.example.j2": ".env.example",
+      ".gitignore.j2": ".gitignore",
+      "README.md.j2": "README.md"
+    },
+    "when_database": {
+      "db/__init__.py.j2": "app/db/__init__.py",
+      "db/base.py.j2": "app/db/base.py",
+      "db/session.py.j2": "app/db/session.py"
+    },
+    "when_auth": {
+      "core/security.py.j2": "app/core/security.py",
+      "api/routes/auth.py.j2": "app/api/routes/auth.py",
+      "schemas/user.py.j2": "app/schemas/user.py"
+    },
+    "when_auth_and_database": {
+      "models/user.py.j2": "app/models/user.py"
+    },
+    "when_docker": {
+      "Dockerfile.j2": "Dockerfile",
+      "docker-compose.yml.j2": "docker-compose.yml",
+      ".dockerignore.j2": ".dockerignore"
+    },
+    "when_tests": {
+      "tests/__init__.py.j2": "tests/__init__.py",
+      "tests/conftest.py.j2": "tests/conftest.py",
+      "tests/test_health.py.j2": "tests/test_health.py"
+    },
+    "when_ci": {
+      ".github/workflows/ci.yml.j2": ".github/workflows/ci.yml"
+    }
+  },
+  "prompts": [],
+  "hooks": {
+    "post_generate": []
+  }
+}

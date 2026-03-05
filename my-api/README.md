@@ -6,16 +6,13 @@
 
 - **Framework:** FastAPI
 - **Database:** Sqlite
-- **Package Manager:** uv
-- **Auth:** JWT
-- **Docker:** Yes
-- **CI/CD:** GitHub Actions
+- **Package Manager:** pip
 
 ## Getting Started
 
 ```bash
-uv sync
-uv run uvicorn app.main:app --reload
+pip install -e ".[dev]"
+uvicorn app.main:app --reload
 ```
 
 Visit:
@@ -25,11 +22,5 @@ Visit:
 ## Tests
 
 ```bash
-uv run pytest tests/ -v
-```
-
-## Docker
-
-```bash
-docker compose up --build
+pytest tests/ -v
 ```

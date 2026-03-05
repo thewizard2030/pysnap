@@ -4,18 +4,21 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pysnap"
-version = "0.1.0"
+version = "1.0.0"
 description = "The create-next-app experience for Python — zero-config FastAPI/Django/Flask scaffolding"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Your Name", email = "you@example.com" }]
 keywords = ["scaffolding", "cli", "fastapi", "django", "flask", "boilerplate"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Software Development :: Code Generators",
 ]
 dependencies = [
@@ -25,16 +28,34 @@ dependencies = [
     "jinja2>=3.1.0",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.8.0",
+]
+
 [project.scripts]
 pysnap = "pysnap.main:app"
 
 [project.urls]
-Homepage = "https://github.com/yourusername/pysnap"
-Repository = "https://github.com/yourusername/pysnap"
-Issues = "https://github.com/yourusername/pysnap/issues"
+Homepage = "https://github.com/pysnap-dev/pysnap"
+Repository = "https://github.com/pysnap-dev/pysnap"
+Issues = "https://github.com/pysnap-dev/pysnap/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["pysnap"]
+
+[tool.hatch.build.targets.wheel.sources]
+"pysnap" = "pysnap"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.coverage.run]
+source = ["pysnap"]
+omit = ["tests/*"]
 
 [tool.ruff]
 line-length = 100

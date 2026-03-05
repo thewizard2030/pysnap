@@ -10,9 +10,6 @@ class Settings(BaseSettings):
     DEBUG: bool = False
     ALLOWED_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:8000"]
     DATABASE_URL: str = "sqlite+aiosqlite:///./my_api.db"
-    SECRET_KEY: str = "change-this-secret-key-in-production"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
-    ALGORITHM: str = "HS256"
 
     model_config = {"env_file": ".env", "case_sensitive": True}
 

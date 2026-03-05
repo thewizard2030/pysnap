@@ -1,0 +1,44 @@
+{
+  "name": "flask",
+  "display_name": "Flask",
+  "description": "Minimal but production-ready Flask project with Blueprints, health check, and SQLAlchemy 2",
+  "version": "1.0.0",
+  "files": {
+    "always": {
+      "pyproject.toml.j2":              "pyproject.toml",
+      ".gitignore.j2":                  ".gitignore",
+      ".env.example.j2":                ".env.example",
+      "README.md.j2":                   "README.md",
+      "app/__init__.py.j2":             "app/__init__.py",
+      "app/config.py.j2":               "app/config.py",
+      "app/extensions.py.j2":           "app/extensions.py",
+      "app/routes/__init__.py.j2":      "app/routes/__init__.py",
+      "app/routes/health.py.j2":        "app/routes/health.py",
+      "wsgi.py.j2":                     "wsgi.py"
+    },
+    "when_database": {
+      "app/models/__init__.py.j2": "app/models/__init__.py"
+    },
+    "when_auth": {
+      "app/routes/auth.py.j2":    "app/routes/auth.py",
+      "app/models/user.py.j2":    "app/models/user.py"
+    },
+    "when_docker": {
+      "Dockerfile.j2":           "Dockerfile",
+      "docker-compose.yml.j2":   "docker-compose.yml",
+      ".dockerignore.j2":        ".dockerignore"
+    },
+    "when_tests": {
+      "tests/__init__.py.j2":     "tests/__init__.py",
+      "tests/conftest.py.j2":     "tests/conftest.py",
+      "tests/test_health.py.j2":  "tests/test_health.py"
+    },
+    "when_ci": {
+      ".github/workflows/ci.yml.j2": ".github/workflows/ci.yml"
+    }
+  },
+  "prompts": [],
+  "hooks": {
+    "post_generate": []
+  }
+}

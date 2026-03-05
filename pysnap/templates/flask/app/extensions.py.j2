@@ -1,0 +1,9 @@
+"""Flask extensions -- initialized here, bound to app in create_app()."""
+
+{% if database != "none" %}
+from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
+{% else %}
+# No database extensions configured
+{% endif %}

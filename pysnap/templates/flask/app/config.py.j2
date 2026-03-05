@@ -1,0 +1,23 @@
+"""Flask app configuration."""
+
+import os
+from pathlib import Path
+
+
+class Config:
+    """Base configuration."""
+
+    SECRET_KEY: str = os.environ.get("SECRET_KEY", "insecure-dev-key-change-in-production")
+    DEBUG: bool = os.environ.get("DEBUG", "false").lower() == "true"
+{% if database == "postgresql" %}
+    SQLALCHEMY_DATABASE_URI: str = os.environ.get(
+        "DATABASE_URL", "postgresql+psycopg://user:password@localhost/{{ project_name_slug }}"
+    )
+{% elif database == "sqlite" %}
+    SQLALCHEMY_DATABASE_URI: str = os.environ.get(
+        "DATABASE_URL", f"sqlite:///{Path(__file__).parent.parent}/{{ project_name_slug }}.db"
+    )
+{% else %}
+    SQLALCHEMY_DATABASE_URI: str = ""
+{% endif %}
+    SQLALCHEMY_TRACK_MODIFICATIONS: bool = False
