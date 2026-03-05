@@ -1,14 +1,14 @@
 <div align="center">
 
-# pysnap
+# snapstack
 
 **The `create-next-app` experience for Python backend projects.**
 
 Scaffold a fully wired FastAPI, Django, or Flask project in seconds -- not hours.
 
-[![PyPI version](https://img.shields.io/pypi/v/pysnap?color=blue&label=PyPI)](https://pypi.org/project/pysnap/)
+[![PyPI version](https://img.shields.io/pypi/v/snapstack?color=blue&label=PyPI)](https://pypi.org/project/snapstack/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Tests](https://img.shields.io/badge/tests-59%20passed-brightgreen)](https://github.com/pysnap-dev/pysnap/actions)
+[![Tests](https://img.shields.io/badge/tests-59%20passed-brightgreen)](https://github.com/thewizard2030/pysnap/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 </div>
@@ -20,8 +20,8 @@ Every Python developer knows the drill: new project, 45 minutes of boilerplate. 
 JavaScript solved this years ago with `create-next-app`. Python didn't have an equivalent. **Until now.**
 
 ```bash
-pip install pysnap
-pysnap create my-api
+pip install snapstack
+snapstack create my-api
 ```
 
 Answer a few prompts. Get a production-ready project. Start coding your actual features.
@@ -41,7 +41,7 @@ Every generated project includes:
 - **JWT authentication** (optional) with login, register, and refresh
 - **SQLAlchemy 2 / Django ORM** with async support and migrations
 - **.env.example** with documented config variables
-- **.pysnap.json manifest** for future `pysnap update` upgrades
+- **.pysnap.json manifest** for future `snapstack update` upgrades
 
 ## Frameworks
 
@@ -54,7 +54,7 @@ Every generated project includes:
 Async API with Pydantic v2, SQLAlchemy 2, uvicorn
 
 ```bash
-pysnap create my-api \
+snapstack create my-api \
   --framework fastapi \
   --db postgresql \
   --auth --docker --ci
@@ -68,7 +68,7 @@ pysnap create my-api \
 Classic Django with DRF, SimpleJWT, python-decouple
 
 ```bash
-pysnap create my-app \
+snapstack create my-app \
   --framework django \
   --db postgresql \
   --auth --docker --ci
@@ -82,7 +82,7 @@ pysnap create my-app \
 Minimal Flask with Blueprints, SQLAlchemy 2, factory pattern
 
 ```bash
-pysnap create my-service \
+snapstack create my-service \
   --framework flask \
   --db sqlite \
   --docker --ci
@@ -112,7 +112,7 @@ my-api/
 ├── docker-compose.yml
 ├── pyproject.toml
 ├── .env.example
-├── .pysnap.json             # Manifest for `pysnap update`
+├── .pysnap.json             # Manifest for `snapstack update`
 └── README.md
 ```
 
@@ -120,10 +120,10 @@ my-api/
 
 ```bash
 # Recommended
-uv tool install pysnap
+uv tool install snapstack
 
 # Or with pip
-pip install pysnap
+pip install snapstack
 ```
 
 Requires Python 3.11+.
@@ -133,13 +133,13 @@ Requires Python 3.11+.
 ### Interactive mode (guided prompts)
 
 ```bash
-pysnap create my-api
+snapstack create my-api
 ```
 
 ### Non-interactive mode (CI-friendly)
 
 ```bash
-pysnap create my-api \
+snapstack create my-api \
   --framework fastapi \
   --db sqlite \
   --no-auth \
@@ -152,7 +152,7 @@ pysnap create my-api \
 ### Preview before generating
 
 ```bash
-pysnap create my-api
+snapstack create my-api
 # Shows a file tree preview before writing anything
 ```
 
@@ -160,26 +160,26 @@ pysnap create my-api
 
 ```bash
 cd my-existing-project
-pysnap add docker        # Add Dockerfile + docker-compose
-pysnap add ci            # Add GitHub Actions workflow
-pysnap add auth          # Add JWT authentication
-pysnap add tests         # Add pytest boilerplate
+snapstack add docker        # Add Dockerfile + docker-compose
+snapstack add ci            # Add GitHub Actions workflow
+snapstack add auth          # Add JWT authentication
+snapstack add tests         # Add pytest boilerplate
 ```
 
 ### Update infrastructure files
 
 ```bash
-pysnap update            # Interactive diff review
-pysnap update --dry-run  # See changes without applying
-pysnap update --accept-all
+snapstack update            # Interactive diff review
+snapstack update --dry-run  # See changes without applying
+snapstack update --accept-all
 ```
 
 ### Community templates
 
 ```bash
 # Browse available templates
-pysnap templates list
-pysnap templates search "graphql"
+snapstack templates list
+snapstack templates search "graphql"
 ```
 
 ## Plugin System
@@ -196,16 +196,16 @@ Plugins appear automatically in prompts after `pip install`.
 
 ## CLI Reference
 
-| Command                             | Description                                        |
-| ----------------------------------- | -------------------------------------------------- |
-| `pysnap create <name>`              | Scaffold a new project                             |
-| `pysnap add <component>`            | Add docker, ci, auth, or tests to existing project |
-| `pysnap update`                     | Update infrastructure files from latest templates  |
-| `pysnap templates list`             | List all available templates                       |
-| `pysnap templates search <keyword>` | Search community template registry                 |
-| `pysnap --version`                  | Show version                                       |
+| Command                                | Description                                        |
+| -------------------------------------- | -------------------------------------------------- |
+| `snapstack create <name>`              | Scaffold a new project                             |
+| `snapstack add <component>`            | Add docker, ci, auth, or tests to existing project |
+| `snapstack update`                     | Update infrastructure files from latest templates  |
+| `snapstack templates list`             | List all available templates                       |
+| `snapstack templates search <keyword>` | Search community template registry                 |
+| `snapstack --version`                  | Show version                                       |
 
-## Flags for `pysnap create`
+## Flags for `snapstack create`
 
 | Flag                       | Values                         | Default                   |
 | -------------------------- | ------------------------------ | ------------------------- |
@@ -226,7 +226,7 @@ Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ```bash
 # Development setup
-git clone https://github.com/pysnap-dev/pysnap.git
+git clone https://github.com/thewizard2030/pysnap.git
 cd pysnap
 pip install -e ".[dev]"
 pytest

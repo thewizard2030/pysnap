@@ -79,3 +79,14 @@ tmp/
 # Smoke test output
 my-api/
 
+# Root-level Docker files (pysnap is a CLI tool, Docker templates are inside pysnap/templates/)
+/Dockerfile
+/docker-compose.yml
+/.dockerignore
+
+# Speckit agent internals
+.agent/
+
+# Lock files (pysnap is a library/CLI, consumers pin their own deps)
+uv.lock
+

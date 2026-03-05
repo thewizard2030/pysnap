@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "pysnap"
+name = "snapstack"
 version = "1.0.0"
 description = "The create-next-app experience for Python — zero-config FastAPI/Django/Flask scaffolding"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Your Name", email = "you@example.com" }]
-keywords = ["scaffolding", "cli", "fastapi", "django", "flask", "boilerplate"]
+keywords = ["snapstack", "scaffolding", "cli", "fastapi", "django", "flask", "boilerplate", "project-starter"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -36,12 +36,12 @@ dev = [
 ]
 
 [project.scripts]
-pysnap = "pysnap.main:app"
+snapstack = "pysnap.main:app"
 
 [project.urls]
-Homepage = "https://github.com/pysnap-dev/pysnap"
-Repository = "https://github.com/pysnap-dev/pysnap"
-Issues = "https://github.com/pysnap-dev/pysnap/issues"
+Homepage = "https://github.com/thewizard2030/pysnap"
+Repository = "https://github.com/thewizard2030/pysnap"
+Issues = "https://github.com/thewizard2030/pysnap/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["pysnap"]

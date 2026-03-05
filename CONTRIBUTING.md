@@ -5,7 +5,7 @@ Thanks for wanting to contribute! Here's how.
 ## Development Setup
 
 ```bash
-git clone https://github.com/pysnap-dev/pysnap.git
+git clone https://github.com/thewizard2030/pysnap.git
 cd pysnap
 pip install -e ".[dev]"
 pytest

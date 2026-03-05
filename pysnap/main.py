@@ -1,5 +1,5 @@
 """
-pysnap -- scaffold Python backend projects in seconds.
+snapstack -- scaffold Python backend projects in seconds.
 
 Entry point for the Typer CLI application.
 """
@@ -14,7 +14,7 @@ from rich.console import Console
 from pysnap import __version__
 
 app = typer.Typer(
-    name="pysnap",
+    name="snapstack",
     help="The create-next-app experience for Python backend projects.",
     add_completion=False,
     pretty_exceptions_enable=False,
@@ -25,7 +25,7 @@ console = Console()
 
 def _version_callback(value: bool) -> None:
     if value:
-        console.print(f"pysnap {__version__}")
+        console.print(f"snapstack {__version__}")
         raise typer.Exit()
 
 
@@ -35,12 +35,12 @@ def main(
         None,
         "--version",
         "-v",
-        help="Show pysnap version and exit.",
+        help="Show snapstack version and exit.",
         callback=_version_callback,
         is_eager=True,
     ),
 ) -> None:
-    """pysnap -- scaffold Python backend projects in seconds."""
+    """snapstack -- scaffold Python backend projects in seconds."""
 
 
 # ---------------------------------------------------------------------------
